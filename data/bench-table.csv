@@ -1,0 +1,19 @@
+﻿指标,数值,单位,测量条件,出处页面,页面链接,频道
+单核整数循环,7.19,M ops/s,纯 Python 乘加循环，不分配内存,2 vCPU 云主机的真实算力基线,https://chinasvip.com/bench/cloud-host,cloud
+双核合计,13.49,M ops/s,扩展比 1.87×，不是 2.00×,2 vCPU 云主机的真实算力基线,https://chinasvip.com/bench/cloud-host,cloud
+内存拷贝,4.74,GiB/s,64 MiB 块拷贝，取三轮中位,2 vCPU 云主机的真实算力基线,https://chinasvip.com/bench/cloud-host,cloud
+顺序写吞吐,114,MiB/s,256 MiB + 一次 fsync,2 vCPU 云主机的真实算力基线,https://chinasvip.com/bench/cloud-host,cloud
+fsync 提交,1.32,ms,p50；p99 为 2.22 ms,2 vCPU 云主机的真实算力基线,https://chinasvip.com/bench/cloud-host,cloud
+WAL + NORMAL,"727,755",行/秒,批量 500 行一事务,SQLite 写入吞吐：一次 fsync 决定一切,https://chinasvip.com/bench/sqlite,database
+DELETE + FULL,"121,722",行/秒,同上负载,SQLite 写入吞吐：一次 fsync 决定一切,https://chinasvip.com/bench/sqlite,database
+点查 p50,5.68,µs,主键等值查，5000 次采样,SQLite 写入吞吐：一次 fsync 决定一切,https://chinasvip.com/bench/sqlite,database
+点查 p99,12.30,µs,同一次采样,SQLite 写入吞吐：一次 fsync 决定一切,https://chinasvip.com/bench/sqlite,database
+全表扫描,4.1,ms,3 万行 LIKE 匹配,SQLite 写入吞吐：一次 fsync 决定一切,https://chinasvip.com/bench/sqlite,database
+静态文件（nginx）,"10,208",QPS,8 并发，p50 0.33 ms,同一台机器：静态 1 万 QPS，接口 200 QPS,https://chinasvip.com/bench/http-app,application
+应用端点 /health,200,QPS,8 并发，p50 37 ms,同一台机器：静态 1 万 QPS，接口 200 QPS,https://chinasvip.com/bench/http-app,application
+客户端自身占用,6.1,%,压应用时；说明瓶颈不在压测端,同一台机器：静态 1 万 QPS，接口 200 QPS,https://chinasvip.com/bench/http-app,application
+单请求客户端成本,0.61,ms,同一客户端两种目标的平均值,同一台机器：静态 1 万 QPS，接口 200 QPS,https://chinasvip.com/bench/http-app,application
+负载消失 60 秒后,36,%,1 分钟 loadavg 残留比例，理论值 37%,观测的精度边界：loadavg 慢半拍，/proc/stat 看不见尖刺,https://chinasvip.com/bench/observe,diagnose
+/proc/stat 有效增量,6,次/秒,空闲时；满载时约 37 次/秒,观测的精度边界：loadavg 慢半拍，/proc/stat 看不见尖刺,https://chinasvip.com/bench/observe,diagnose
+计数器粒度,100,Hz,0.16 秒满核记到 16 jiffies,观测的精度边界：loadavg 慢半拍，/proc/stat 看不见尖刺,https://chinasvip.com/bench/observe,diagnose
+steal（满载 30 秒）,0–1,jiffies,这台机器没有明显超卖偷取,观测的精度边界：loadavg 慢半拍，/proc/stat 看不见尖刺,https://chinasvip.com/bench/observe,diagnose

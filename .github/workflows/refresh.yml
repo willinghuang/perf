@@ -1,0 +1,33 @@
+name: refresh data
+
+# 每天拉一次源站数据。仓库的价值在于"和线上一致"，
+# 一旦数字过期，别人引用时会以为这是死项目，反而减分。
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch latest datasets
+        run: python scripts/fetch.py
+      - name: Commit if changed
+        run: |
+          git config user.name "data-refresh"
+          git config user.email "noreply@chinasvip.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "data: refresh from chinasvip.com $(date -u +%F)"
+            git push
+          fi
