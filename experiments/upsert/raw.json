@@ -1,0 +1,92 @@
+[
+ {
+  "mode": "replace",
+  "rep": 0,
+  "upsert_s": 0.4963522450000255,
+  "per_op_us": 4.963522450000255,
+  "point_q_ms": 1.900183379100008,
+  "size_mb": 10.96484375,
+  "page_count": 2807,
+  "freelist": 0
+ },
+ {
+  "mode": "upsert",
+  "rep": 0,
+  "upsert_s": 0.3942755739999484,
+  "per_op_us": 3.942755739999484,
+  "point_q_ms": 1.9586454529000092,
+  "size_mb": 10.96484375,
+  "page_count": 2807,
+  "freelist": 0
+ },
+ {
+  "mode": "update",
+  "rep": 0,
+  "upsert_s": 0.41078060400013783,
+  "per_op_us": 4.107806040001378,
+  "point_q_ms": 1.956826045599996,
+  "size_mb": 10.96484375,
+  "page_count": 2807,
+  "freelist": 0
+ },
+ {
+  "mode": "replace",
+  "rep": 1,
+  "upsert_s": 0.532347732000062,
+  "per_op_us": 5.32347732000062,
+  "point_q_ms": 1.944891896099989,
+  "size_mb": 10.96484375,
+  "page_count": 2807,
+  "freelist": 0
+ },
+ {
+  "mode": "upsert",
+  "rep": 1,
+  "upsert_s": 0.3870717049999257,
+  "per_op_us": 3.870717049999257,
+  "point_q_ms": 1.9601102820999812,
+  "size_mb": 10.96484375,
+  "page_count": 2807,
+  "freelist": 0
+ },
+ {
+  "mode": "update",
+  "rep": 1,
+  "upsert_s": 0.42396056000006865,
+  "per_op_us": 4.2396056000006865,
+  "point_q_ms": 1.9562999295000054,
+  "size_mb": 10.96484375,
+  "page_count": 2807,
+  "freelist": 0
+ },
+ {
+  "mode": "replace",
+  "rep": 2,
+  "upsert_s": 0.49255646200003866,
+  "per_op_us": 4.925564620000387,
+  "point_q_ms": 1.9476337362999856,
+  "size_mb": 10.96484375,
+  "page_count": 2807,
+  "freelist": 0
+ },
+ {
+  "mode": "upsert",
+  "rep": 2,
+  "upsert_s": 0.39103041900011704,
+  "per_op_us": 3.9103041900011704,
+  "point_q_ms": 1.9600145838000118,
+  "size_mb": 10.96484375,
+  "page_count": 2807,
+  "freelist": 0
+ },
+ {
+  "mode": "update",
+  "rep": 2,
+  "upsert_s": 0.4199054850000721,
+  "per_op_us": 4.199054850000721,
+  "point_q_ms": 1.956443085899991,
+  "size_mb": 10.96484375,
+  "page_count": 2807,
+  "freelist": 0
+ }
+]

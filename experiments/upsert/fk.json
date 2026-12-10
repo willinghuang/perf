@@ -1,0 +1,20 @@
+{
+ "replace": {
+  "child_before": 60000,
+  "child_after": 30000,
+  "s": 58.762,
+  "maxid": 30000
+ },
+ "upsert": {
+  "child_before": 60000,
+  "child_after": 60000,
+  "s": 0.044,
+  "maxid": 20000
+ },
+ "triggers_replace": {
+  "insert": 1000
+ },
+ "triggers_upsert": {
+  "update": 1000
+ }
+}

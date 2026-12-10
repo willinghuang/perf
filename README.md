@@ -18,6 +18,18 @@ This repo publishes measurements **together with the conditions that produced th
 | `data/bench.json` | Same dataset as JSON, machine-readable |
 | `data/triage.json` | Symptom index: 23 symptoms across 9 domains ("P99 spikes but p50 is flat", "CPU 100% but throughput won't grow") with signals, decision branches and the article that measured each one |
 | `data/gpu-ledger.json` | 21 GPUs: memory, bandwidth, FP16 dense TFLOPs, and the largest 4K-context model each can actually serve — official figures and derived figures kept separate |
+| `data/gpu-specs.json` | The same 21 GPUs with per-field provenance: vendor source URL, source tier (`official` / `official-system` / `third-party`) and crawl date |
+| `experiments/` | Raw measurement scripts and result files behind ten of the articles |
+
+## Raw experiments
+
+`experiments/` is not a cleaned-up reproduction — it is the code that actually ran, with the
+paths, ports and concurrency values still hard-coded. Each subdirectory maps to one article,
+and every conclusion in that article has a number file to point at. Databases, disk images and
+hundreds of megabytes of raw logs are left out: they don't reproduce byte-for-byte on another
+machine anyway.
+
+See [experiments/README.md](experiments/README.md) for the directory-to-article map.
 
 ## The machine
 
