@@ -1,0 +1,49 @@
+name: 数据复现不上来
+description: 某个指标在你的机器上差得很多，或者结论不成立
+title: "[复现] "
+labels: ["reproducibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个仓库的数字都带测量条件（见 `data/bench-table.csv` 的「测量条件」列）。
+        换机器数字一定会变，所以关心的不是"完全一致"，而是**方向与量级对不对**。
+  - type: input
+    id: indicator
+    attributes:
+      label: 哪一行指标
+      description: 用 `data/bench-table.csv` 里的「指标」列原文，或页面上的名称
+      placeholder: 单核整数循环
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: 你跑的命令
+      description: 原样贴，包括版本号。这一项决定了别人能不能重复你的结果
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: 机器规格
+      description: vCPU 型号与数量、内存、内核版本
+      placeholder: 4 vCPU EPYC 7B13 / 8 GiB / kernel 5.15
+    validations:
+      required: true
+  - type: input
+    id: result
+    attributes:
+      label: 你测到的数字
+      description: 带上单位和采样轮次
+      placeholder: 9.8 M ops/s（5 轮中位数）
+    validations:
+      required: true
+  - type: textarea
+    id: diff
+    attributes:
+      label: 差异的可能原因
+      description: 你的猜测即可，写"不知道"也可以
+    validations:
+      required: false
