@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these numbers, cite the dataset and the condition it was measured under."
+title: "Performance Truth Table: measured benchmarks with their conditions"
+abstract: "18 measured indicators (single-core compute, scaling ratio, memory bandwidth, fsync, SQLite throughput, connection pool limits) on a 2 vCPU / 4 GiB Linux host, each published with its measurement condition; plus a 23-symptom troubleshooting index and a 21-GPU ledger."
+type: dataset
+license: CC-BY-4.0
+repository-code: "https://github.com/willinghuang/perf"
+url: "https://chinasvip.com/bench/table"
+authors:
+  - family-names: "Huang"
+    given-names: "Wensheng"
+    alias: "性能测试社区"
+date-released: "2026-12-10"
+keywords:
+  - performance
+  - benchmark
+  - latency
+  - linux
+  - sre
+  - capacity planning
