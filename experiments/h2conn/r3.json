@@ -1,0 +1,56 @@
+{
+ "h1_4k": {
+  "tag": "h1",
+  "wall_ms": 1543.5,
+  "cpu_us_per_req": 15.5,
+  "connects": 1,
+  "n": 20000,
+  "wall_med_ms": 1543.5,
+  "rps_med": 12957.6
+ },
+ "h2def_4k": {
+  "tag": "h2def",
+  "wall_ms": 1718.1,
+  "cpu_us_per_req": 16.5,
+  "connects": 20,
+  "n": 20000,
+  "wall_med_ms": 1680.9,
+  "rps_med": 11898.4
+ },
+ "h2big_4k": {
+  "tag": "h2big",
+  "wall_ms": 1701.3,
+  "cpu_us_per_req": 16.5,
+  "connects": 1,
+  "n": 20000,
+  "wall_med_ms": 1674.6,
+  "rps_med": 11943.2
+ },
+ "h1_256k": {
+  "tag": "h1",
+  "wall_ms": 921.7,
+  "cpu_us_per_req": 180.0,
+  "connects": 1,
+  "n": 3000,
+  "wall_med_ms": 921.1,
+  "rps_med": 3257.0
+ },
+ "h2def_256k": {
+  "tag": "h2def",
+  "wall_ms": 1084.5,
+  "cpu_us_per_req": 210.0,
+  "connects": 3,
+  "n": 3000,
+  "wall_med_ms": 1043.0,
+  "rps_med": 2876.3
+ },
+ "h2big_256k": {
+  "tag": "h2big",
+  "wall_ms": 1074.0,
+  "cpu_us_per_req": 216.7,
+  "connects": 1,
+  "n": 3000,
+  "wall_med_ms": 1066.5,
+  "rps_med": 2812.9
+ }
+}

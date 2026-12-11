@@ -1,0 +1,122 @@
+[
+ {
+  "case": "h1_serial",
+  "size": "4k",
+  "n": 20000,
+  "wall_ms": 1495.5,
+  "cpu_us_per_req": 15.0,
+  "connects": 1,
+  "rps": 13373.7,
+  "wall_med_ms": 1498.2,
+  "rps_med": 13349.2,
+  "reps": 5
+ },
+ {
+  "case": "h1_parallel",
+  "size": "4k",
+  "n": 20000,
+  "wall_ms": 1037.4,
+  "cpu_us_per_req": 15.5,
+  "connects": 100,
+  "rps": 19279.9,
+  "wall_med_ms": 1008.6,
+  "rps_med": 19828.6,
+  "reps": 5
+ },
+ {
+  "case": "h2_serial",
+  "size": "4k",
+  "n": 20000,
+  "wall_ms": 1619.5,
+  "cpu_us_per_req": 16.0,
+  "connects": 20,
+  "rps": 12349.6,
+  "wall_med_ms": 1634.4,
+  "rps_med": 12236.8,
+  "reps": 5
+ },
+ {
+  "case": "h2_parallel",
+  "size": "4k",
+  "n": 20000,
+  "wall_ms": 947.6,
+  "cpu_us_per_req": 12.0,
+  "connects": 20,
+  "rps": 21105.6,
+  "wall_med_ms": 941.4,
+  "rps_med": 21245.1,
+  "reps": 5
+ },
+ {
+  "case": "h2_parallel20",
+  "size": "4k",
+  "n": 20000,
+  "wall_ms": 955.2,
+  "cpu_us_per_req": 13.0,
+  "connects": 20,
+  "rps": 20938.3,
+  "wall_med_ms": 956.2,
+  "rps_med": 20915.9,
+  "reps": 5
+ },
+ {
+  "case": "h1_serial",
+  "size": "256k",
+  "n": 3000,
+  "wall_ms": 740.1,
+  "cpu_us_per_req": 150.0,
+  "connects": 1,
+  "rps": 4053.6,
+  "wall_med_ms": 749.2,
+  "rps_med": 4004.4,
+  "reps": 5
+ },
+ {
+  "case": "h1_parallel",
+  "size": "256k",
+  "n": 3000,
+  "wall_ms": 884.9,
+  "cpu_us_per_req": 173.3,
+  "connects": 100,
+  "rps": 3390.1,
+  "wall_med_ms": 841.4,
+  "rps_med": 3565.7,
+  "reps": 5
+ },
+ {
+  "case": "h2_serial",
+  "size": "256k",
+  "n": 3000,
+  "wall_ms": 1075.9,
+  "cpu_us_per_req": 220.0,
+  "connects": 3,
+  "rps": 2788.4,
+  "wall_med_ms": 1075.9,
+  "rps_med": 2788.4,
+  "reps": 5
+ },
+ {
+  "case": "h2_parallel",
+  "size": "256k",
+  "n": 3000,
+  "wall_ms": 794.6,
+  "cpu_us_per_req": 196.7,
+  "connects": 3,
+  "rps": 3775.4,
+  "wall_med_ms": 809.2,
+  "rps_med": 3775.4,
+  "reps": 4
+ },
+ {
+  "case": "h2_parallel20",
+  "size": "256k",
+  "n": 3000,
+  "wall_ms": 857.7,
+  "cpu_us_per_req": 210.0,
+  "connects": 3,
+  "rps": 3497.8,
+  "wall_med_ms": 857.7,
+  "rps_med": 3656.9,
+  "reps": 2
+ }
+]

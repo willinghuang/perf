@@ -1,0 +1,17 @@
+[
+ {
+  "handshake_us": 640.0,
+  "wall_ms": 5408.4,
+  "n": 4000
+ },
+ {
+  "handshake_us": 677.5,
+  "wall_ms": 5658.1,
+  "n": 4000
+ },
+ {
+  "handshake_us": 680.0,
+  "wall_ms": 5772.8,
+  "n": 4000
+ }
+]
