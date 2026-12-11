@@ -1,0 +1,7 @@
+{
+ "tls_handshake_ms": 22.34,
+ "fresh_req_ms": 63.65,
+ "reuse_req_ms": 71.01,
+ "setup_overhead_ms": -7.36,
+ "ratio": 0.9
+}

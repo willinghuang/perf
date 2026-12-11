@@ -1,0 +1,22 @@
+{
+ "ip": "111.228.40.238",
+ "dns_plus_connect": {
+  "median": 14.7,
+  "p90": 15.94,
+  "sum": 897.0
+ },
+ "connect_only": {
+  "median": 10.15,
+  "p90": 11.26,
+  "sum": 609.9
+ },
+ "dns_only": {
+  "median": 4.69,
+  "p90": 5.66,
+  "sum": 274.5
+ },
+ "lookups_per_s_1thread": 214.2,
+ "lookups_per_s_8thread": 1816.1,
+ "lookups_per_s_16thread": 3581.3,
+ "keepalive_ms_per_req": 27.59
+}
