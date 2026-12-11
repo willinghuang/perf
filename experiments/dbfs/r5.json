@@ -1,0 +1,10 @@
+{
+ "fast": {
+  "same_key_us": 6.3,
+  "random_key_us": 8.2
+ },
+ "slow": {
+  "same_key_us": 15214.4,
+  "random_key_us": 15217.6
+ }
+}

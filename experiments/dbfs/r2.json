@@ -1,0 +1,14 @@
+{
+ "fast": {
+  "txn_us": 2.9,
+  "w_single_us": 653.1,
+  "w_batch_us": 2.6,
+  "lock_us": 0.8
+ },
+ "slow": {
+  "txn_us": 23.9,
+  "w_single_us": 52111.1,
+  "w_batch_us": 19.2,
+  "lock_us": 5287.4
+ }
+}

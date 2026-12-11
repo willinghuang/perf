@@ -1,0 +1,16 @@
+{
+ "fast": {
+  "open_close": 1.6,
+  "stat": 1.1,
+  "pread4k": 1.7,
+  "lock_unlock": 0.8,
+  "flock_unlock": 0.6
+ },
+ "slow": {
+  "open_close": 2868.3,
+  "stat": 1.5,
+  "pread4k": 2722.3,
+  "lock_unlock": 5318.7,
+  "flock_unlock": 5266.6
+ }
+}

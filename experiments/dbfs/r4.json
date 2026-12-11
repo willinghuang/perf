@@ -1,0 +1,10 @@
+{
+ "fast": {
+  "open_read_close": 3.6,
+  "pread_warm": 2.4
+ },
+ "slow": {
+  "open_read_close": 2953.9,
+  "pread_warm": 1.1
+ }
+}
