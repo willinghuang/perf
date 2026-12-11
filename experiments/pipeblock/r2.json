@@ -1,0 +1,9 @@
+{
+ "pid": 18414,
+ "state": "S",
+ "wchan": "pipe_write",
+ "utime_ticks": "0",
+ "stime_ticks": "0",
+ "ctxt_voluntary": "1",
+ "pipe_sz": 65536
+}

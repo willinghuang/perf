@@ -1,0 +1,12 @@
+{
+ "pipe_sz": 65536,
+ "total_kb": 200,
+ "elapsed_ms": 2362.3,
+ "writer_rps": 84.7,
+ "file_total_ms": 63.25,
+ "slow_writes": 34,
+ "worst_stall_ms": 1031.2,
+ "first_slow_kb": 65,
+ "median_write_us_pipe": 1.0,
+ "median_write_us_file": 316.3
+}
