@@ -1,0 +1,27 @@
+{
+ "diff": {
+  "clean_rows": 12045,
+  "broken_rows": 12045,
+  "missing": [
+   2253
+  ],
+  "extra": [
+   0
+  ],
+  "missing_n": 1,
+  "extra_n": 1
+ },
+ "ro_integ": {
+  "n": 46,
+  "s": 0.671,
+  "first": "row 89 missing from index ix_s"
+ },
+ "ro_quick": {
+  "res": [
+   [
+    "ok"
+   ]
+  ],
+  "s": 0.132
+ }
+}

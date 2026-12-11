@@ -1,0 +1,89 @@
+{
+ "N300000": {
+  "rows": 300000,
+  "size": 21155840,
+  "pages": 5165,
+  "clean": {
+   "quick_s": 0.066,
+   "integ_s": 0.288,
+   "count": 6006,
+   "plan": "SEARCH tasks USING COVERING INDEX ix_s (status=?)"
+  },
+  "broken": {
+   "leaf_page": 4225,
+   "flipped_rowid": 8,
+   "quick_s": 0.067,
+   "quick_res": [
+    "ok"
+   ],
+   "integ_s": 0.288,
+   "integ_hits": [
+    "row 2348 missing from index ix_s",
+    "row 2354 missing from index ix_s",
+    "row 2367 missing from index ix_s",
+    "row 2517 missing from index ix_s",
+    "row 2554 missing from index ix_s"
+   ],
+   "integ_n": 47,
+   "count": 6006
+  }
+ },
+ "N600000": {
+  "rows": 600000,
+  "size": 42418176,
+  "pages": 10356,
+  "clean": {
+   "quick_s": 0.13,
+   "integ_s": 0.587,
+   "count": 12045,
+   "plan": "SEARCH tasks USING COVERING INDEX ix_s (status=?)"
+  },
+  "broken": {
+   "leaf_page": 8460,
+   "flipped_rowid": 8,
+   "quick_s": 0.132,
+   "quick_res": [
+    "ok"
+   ],
+   "integ_s": 0.589,
+   "integ_hits": [
+    "row 89 missing from index ix_s",
+    "row 159 missing from index ix_s",
+    "row 160 missing from index ix_s",
+    "row 281 missing from index ix_s",
+    "row 296 missing from index ix_s"
+   ],
+   "integ_n": 46,
+   "count": 12045
+  }
+ },
+ "N1200000": {
+  "rows": 1200000,
+  "size": 84955136,
+  "pages": 20741,
+  "clean": {
+   "quick_s": 0.252,
+   "integ_s": 1.188,
+   "count": 23875,
+   "plan": "SEARCH tasks USING COVERING INDEX ix_s (status=?)"
+  },
+  "broken": {
+   "leaf_page": 16932,
+   "flipped_rowid": 8,
+   "quick_s": 0.257,
+   "quick_res": [
+    "ok"
+   ],
+   "integ_s": 1.206,
+   "integ_hits": [
+    "row 18 missing from index ix_s",
+    "row 32 missing from index ix_s",
+    "row 76 missing from index ix_s",
+    "row 164 missing from index ix_s",
+    "row 265 missing from index ix_s"
+   ],
+   "integ_n": 46,
+   "count": 23875
+  }
+ }
+}
