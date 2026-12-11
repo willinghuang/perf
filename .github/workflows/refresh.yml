@@ -2,10 +2,18 @@ name: refresh data
 
 # 每天拉一次源站数据。仓库的价值在于"和线上一致"，
 # 一旦数字过期，别人引用时会以为这是死项目，反而减分。
+#
+# 为什么要两个 cron：GitHub 的 schedule 事件在高负载时会被延迟甚至直接丢弃。
+# 两条时间点互为备份，后一条跑的时候数据若已是最新，diff 为空，不会产生多余提交。
 on:
   schedule:
-    - cron: "17 2 * * *"
+    - cron: "17 2 * * *"   # 02:17 UTC = 北京 10:17
+    - cron: "43 6 * * *"   # 06:43 UTC = 北京 14:43
   workflow_dispatch:
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -29,5 +37,6 @@ jobs:
             echo "no change"
           else
             git commit -m "data: refresh from chinasvip.com $(date -u +%F)"
+            git pull --rebase --autostash
             git push
           fi
