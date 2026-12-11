@@ -1,0 +1,170 @@
+{
+ "N": 2000000,
+ "rows": [
+  {
+   "name": "空循环基线",
+   "ns": 26.08,
+   "all": [
+    26.08,
+    26.41,
+    26.03,
+    26.51,
+    26.02
+   ]
+  },
+  {
+   "name": "局部变量",
+   "ns": 23.44,
+   "all": [
+    22.71,
+    23.23,
+    23.44,
+    23.84,
+    23.72
+   ]
+  },
+  {
+   "name": "全局变量",
+   "ns": 24.37,
+   "all": [
+    29.08,
+    24.62,
+    24.37,
+    24.27,
+    23.52
+   ]
+  },
+  {
+   "name": "字典 d[k]",
+   "ns": 28.33,
+   "all": [
+    28.24,
+    28.33,
+    28.3,
+    29.52,
+    30.27
+   ]
+  },
+  {
+   "name": "字典 d.get 别名",
+   "ns": 32.29,
+   "all": [
+    32.52,
+    35.73,
+    32.02,
+    32.16,
+    32.29
+   ]
+  },
+  {
+   "name": "全局函数调用",
+   "ns": 55.7,
+   "all": [
+    58.09,
+    55.48,
+    55.7,
+    55.0,
+    56.36
+   ]
+  },
+  {
+   "name": "局部别名调用",
+   "ns": 53.42,
+   "all": [
+    54.88,
+    53.31,
+    53.42,
+    54.2,
+    53.06
+   ]
+  },
+  {
+   "name": "默认参数调用",
+   "ns": 53.76,
+   "all": [
+    53.76,
+    52.9,
+    53.97,
+    52.17,
+    56.47
+   ]
+  },
+  {
+   "name": "实例方法调用",
+   "ns": 57.61,
+   "all": [
+    57.3,
+    58.25,
+    59.74,
+    57.61,
+    56.36
+   ]
+  },
+  {
+   "name": "先取方法再调用",
+   "ns": 56.22,
+   "all": [
+    57.12,
+    54.94,
+    56.22,
+    55.19,
+    56.69
+   ]
+  },
+  {
+   "name": "内建 len 直读",
+   "ns": 30.51,
+   "all": [
+    33.02,
+    30.34,
+    30.51,
+    30.12,
+    30.53
+   ]
+  },
+  {
+   "name": "内建 len 别名",
+   "ns": 29.87,
+   "all": [
+    29.11,
+    29.97,
+    29.22,
+    32.48,
+    29.87
+   ]
+  }
+ ],
+ "scale": {
+  "空循环基线": {
+   "100000": 24.75,
+   "500000": 24.86,
+   "1000000": 25.38,
+   "4000000": 25.33
+  },
+  "全局函数调用": {
+   "100000": 52.54,
+   "500000": 53.81,
+   "1000000": 54.22,
+   "4000000": 54.21
+  },
+  "局部别名调用": {
+   "100000": 50.18,
+   "500000": 51.31,
+   "1000000": 51.51,
+   "4000000": 52.11
+  },
+  "实例方法调用": {
+   "100000": 53.94,
+   "500000": 70.35,
+   "1000000": 56.19,
+   "4000000": 55.99
+  }
+ },
+ "dis": {
+  "gcall": " 40           0 RESUME                   0\n\n 41           2 LOAD_CONST               1 (0)\n              4 STORE_FAST               1 (s)\n\n 42           6 LOAD_GLOBAL_MODULE       1 (NULL + time)\n             16 LOAD_ATTR_MODULE         2 (perf_counter_ns)\n             36 CALL                     0\n             44 STORE_FAST               2 (t)\n\n 43          46 LOAD_GLOBAL_BUILTIN      5 (NULL + range)\n             56 LOAD_FAST                0 (N)\n             58 CALL_BUILTIN_CLASS       1\n             66 GET_ITER\n        >>   68 FOR_ITER_RANGE          16 (to 104)\n             72 STORE_FAST__LOAD_FAST     3 (i)\n             74 LOAD_FAST                1 (s)\n             76 LOAD_GLOBAL_MODULE       7 (NULL + inc)\n             86 LOAD_FAST                3 (i)\n             88 CALL_PY_EXACT_ARGS       1\n             96 BINARY_OP_ADD_INT       13 (+=)\n            100 STORE_FAST               1 (s)\n            102 JUMP_BACKWARD           18 (to 68)\n        >>  104 END_FOR\n\n 44         106 LOAD_GLOBAL_MODULE       1 (NULL + time)\n            116 LOAD_ATTR_MODULE         2 (perf_counter_ns)\n            136 CALL                     0\n            144 LOAD_FAST                2 (t)\n            146 BINARY_OP_SUBTRACT_INT    10 (-)\n            150 LOAD_FAST                1 (s)\n            152 BUILD_TUPLE              2\n            154 RETURN_VALUE\n",
+  "lcall": " 46           0 RESUME                   0\n\n 47           2 LOAD_GLOBAL_MODULE       0 (inc)\n             12 STORE_FAST               1 (f)\n             14 LOAD_CONST               1 (0)\n             16 STORE_FAST               2 (s)\n\n 48          18 LOAD_GLOBAL_MODULE       3 (NULL + time)\n             28 LOAD_ATTR_MODULE         4 (perf_counter_ns)\n             48 CALL                     0\n             56 STORE_FAST               3 (t)\n\n 49          58 LOAD_GLOBAL_BUILTIN      7 (NULL + range)\n             68 LOAD_FAST                0 (N)\n             70 CALL_BUILTIN_CLASS       1\n             78 GET_ITER\n        >>   80 FOR_ITER_RANGE          13 (to 110)\n             84 STORE_FAST__LOAD_FAST     4 (i)\n             86 LOAD_FAST                2 (s)\n             88 PUSH_NULL\n             90 LOAD_FAST__LOAD_FAST     1 (f)\n             92 LOAD_FAST                4 (i)\n             94 CALL_PY_EXACT_ARGS       1\n            102 BINARY_OP_ADD_INT       13 (+=)\n            106 STORE_FAST               2 (s)\n            108 JUMP_BACKWARD           15 (to 80)\n        >>  110 END_FOR\n\n 50         112 LOAD_GLOBAL_MODULE       3 (NULL + time)\n            122 LOAD_ATTR_MODULE         4 (perf_counter_ns)\n            142 CALL                     0\n            150 LOAD_FAST                3 (t)\n            152 BINARY_OP_SUBTRACT_INT    10 (-)\n            156 LOAD_FAST                2 (s)\n            158 BUILD_TUPLE              2\n            160 RETURN_VALUE\n",
+  "attrcall": " 58           0 RESUME                   0\n\n 59           2 LOAD_CONST               1 (0)\n              4 STORE_FAST               1 (s)\n\n 60           6 LOAD_GLOBAL_MODULE       1 (NULL + time)\n             16 LOAD_ATTR_MODULE         2 (perf_counter_ns)\n             36 CALL                     0\n             44 STORE_FAST               2 (t)\n\n 61          46 LOAD_GLOBAL_BUILTIN      5 (NULL + range)\n             56 LOAD_FAST                0 (N)\n             58 CALL_BUILTIN_CLASS       1\n             66 GET_ITER\n        >>   68 FOR_ITER_RANGE          26 (to 124)\n             72 STORE_FAST__LOAD_FAST     3 (i)\n             74 LOAD_FAST                1 (s)\n             76 LOAD_GLOBAL_MODULE       6 (OBJ)\n             86 LOAD_ATTR_METHOD_WITH_VALUES     9 (NULL|self + m)\n            106 LOAD_FAST                3 (i)\n            108 CALL_PY_EXACT_ARGS       1\n            116 BINARY_OP_ADD_INT       13 (+=)\n            120 STORE_FAST               1 (s)\n            122 JUMP_BACKWARD           28 (to 68)\n        >>  124 END_FOR\n\n 62         126 LOAD_GLOBAL_MODULE       1 (NULL + time)\n            136 LOAD_ATTR_MODULE         2 (perf_counter_ns)\n            156 CALL                     0\n            164 LOAD_FAST                2 (t)\n            166 BINARY_OP_SUBTRACT_INT    10 (-)\n            170 LOAD_FAST                1 (s)\n            172 BUILD_TUPLE              2\n            174 RETURN_VALUE\n",
+  "builtin": " 70           0 RESUME                   0\n\n 71           2 LOAD_CONST               1 (0)\n              4 STORE_FAST               1 (s)\n\n 72           6 LOAD_GLOBAL_MODULE       1 (NULL + time)\n             16 LOAD_ATTR_MODULE         2 (perf_counter_ns)\n             36 CALL                     0\n             44 STORE_FAST               2 (t)\n\n 73          46 LOAD_GLOBAL_BUILTIN      5 (NULL + range)\n             56 LOAD_FAST                0 (N)\n             58 CALL_BUILTIN_CLASS       1\n             66 GET_ITER\n        >>   68 FOR_ITER_RANGE          20 (to 112)\n             72 STORE_FAST__LOAD_FAST     3 (i)\n             74 LOAD_FAST                1 (s)\n             76 LOAD_GLOBAL_BUILTIN      7 (NULL + len)\n             86 LOAD_GLOBAL_MODULE       8 (L)\n             96 CALL_NO_KW_LEN           1\n            104 BINARY_OP_ADD_INT       13 (+=)\n            108 STORE_FAST               1 (s)\n            110 JUMP_BACKWARD           22 (to 68)\n        >>  112 END_FOR\n\n 74         114 LOAD_GLOBAL_MODULE       1 (NULL + time)\n            124 LOAD_ATTR_MODULE         2 (perf_counter_ns)\n            144 CALL                     0\n            152 LOAD_FAST                2 (t)\n            154 BINARY_OP_SUBTRACT_INT    10 (-)\n            158 LOAD_FAST                1 (s)\n            160 BUILD_TUPLE              2\n            162 RETURN_VALUE\n",
+  "base": " 10           0 RESUME                   0\n\n 11           2 LOAD_CONST               1 (0)\n              4 STORE_FAST               1 (s)\n\n 12           6 LOAD_GLOBAL_MODULE       1 (NULL + time)\n             16 LOAD_ATTR_MODULE         2 (perf_counter_ns)\n             36 CALL                     0\n             44 STORE_FAST               2 (t)\n\n 13          46 LOAD_GLOBAL_BUILTIN      5 (NULL + range)\n             56 LOAD_FAST                0 (N)\n             58 CALL_BUILTIN_CLASS       1\n             66 GET_ITER\n        >>   68 FOR_ITER_RANGE           7 (to 86)\n             72 STORE_FAST__LOAD_FAST     3 (i)\n             74 LOAD_FAST__LOAD_FAST     1 (s)\n             76 LOAD_FAST                3 (i)\n             78 BINARY_OP_ADD_INT       13 (+=)\n             82 STORE_FAST               1 (s)\n             84 JUMP_BACKWARD            9 (to 68)\n        >>   86 END_FOR\n\n 14          88 LOAD_GLOBAL_MODULE       1 (NULL + time)\n             98 LOAD_ATTR_MODULE         2 (perf_counter_ns)\n            118 CALL                     0\n            126 LOAD_FAST                2 (t)\n            128 BINARY_OP_SUBTRACT_INT    10 (-)\n            132 LOAD_FAST                1 (s)\n            134 BUILD_TUPLE              2\n            136 RETURN_VALUE\n"
+ }
+}
