@@ -4,6 +4,7 @@ title: "Performance Truth Table: measured benchmarks with their conditions"
 abstract: "18 measured indicators (single-core compute, scaling ratio, memory bandwidth, fsync, SQLite throughput, connection pool limits) on a 2 vCPU / 4 GiB Linux host, each published with its measurement condition; plus a 23-symptom troubleshooting index and a 21-GPU ledger."
 type: dataset
 license: CC-BY-4.0
+doi: 10.5281/zenodo.25080455
 repository-code: "https://github.com/willinghuang/perf"
 url: "https://chinasvip.com/bench/table"
 authors:
