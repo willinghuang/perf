@@ -1,0 +1,42 @@
+{
+  "title": "Performance Truth Table: measured benchmarks with their conditions",
+  "description": "<p>Performance measurements taken on a single 2 vCPU / 4 GiB Linux cloud host, published together with the conditions that produced them: block size, concurrency, sampling rounds, kernel version and the exact command. </p><p>The dataset covers 18 capacity indicators (single-core compute, scaling ratio, memory bandwidth, fsync cost, SQLite write floor, connection-pool ceilings), 23 diagnostic symptoms with the measurement behind each, and a 21-GPU ledger that separates vendor-published specifications from derived numbers. Raw scripts and result files for ten of the studies are included under <code>experiments/</code> so every figure can be re-run and contradicted.</p><p>Maintained as the data layer of chinasvip.com. Numbers without their conditions are useless; that is the whole point of publishing these together.</p>",
+  "creators": [
+    {
+      "name": "Huang, Wensheng",
+      "affiliation": "chinasvip.com"
+    }
+  ],
+  "keywords": [
+    "performance engineering",
+    "latency",
+    "capacity planning",
+    "Linux",
+    "SQLite",
+    "nginx",
+    "benchmark",
+    "SRE",
+    "troubleshooting"
+  ],
+  "license": "CC-BY-4.0",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/willinghuang/perf",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://chinasvip.com/bench/table",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "references": [
+    "https://chinasvip.com/bench/table",
+    "https://chinasvip.com/facts",
+    "https://chinasvip.com/troubleshoot"
+  ]
+}
