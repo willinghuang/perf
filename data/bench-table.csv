@@ -1,19 +1,70 @@
-﻿指标,数值,单位,测量条件,出处页面,页面链接,频道
-单核整数循环,7.19,M ops/s,纯 Python 乘加循环，不分配内存,2 vCPU 云主机的真实算力基线,https://chinasvip.com/bench/cloud-host,cloud
-双核合计,13.49,M ops/s,扩展比 1.87×，不是 2.00×,2 vCPU 云主机的真实算力基线,https://chinasvip.com/bench/cloud-host,cloud
-内存拷贝,4.74,GiB/s,64 MiB 块拷贝，取三轮中位,2 vCPU 云主机的真实算力基线,https://chinasvip.com/bench/cloud-host,cloud
-顺序写吞吐,114,MiB/s,256 MiB + 一次 fsync,2 vCPU 云主机的真实算力基线,https://chinasvip.com/bench/cloud-host,cloud
-fsync 提交,1.32,ms,p50；p99 为 2.22 ms,2 vCPU 云主机的真实算力基线,https://chinasvip.com/bench/cloud-host,cloud
-WAL + NORMAL,"727,755",行/秒,批量 500 行一事务,SQLite 写入吞吐：一次 fsync 决定一切,https://chinasvip.com/bench/sqlite,database
-DELETE + FULL,"121,722",行/秒,同上负载,SQLite 写入吞吐：一次 fsync 决定一切,https://chinasvip.com/bench/sqlite,database
-点查 p50,5.68,µs,主键等值查，5000 次采样,SQLite 写入吞吐：一次 fsync 决定一切,https://chinasvip.com/bench/sqlite,database
-点查 p99,12.30,µs,同一次采样,SQLite 写入吞吐：一次 fsync 决定一切,https://chinasvip.com/bench/sqlite,database
-全表扫描,4.1,ms,3 万行 LIKE 匹配,SQLite 写入吞吐：一次 fsync 决定一切,https://chinasvip.com/bench/sqlite,database
-静态文件（nginx）,"10,208",QPS,8 并发，p50 0.33 ms,同一台机器：静态 1 万 QPS，接口 200 QPS,https://chinasvip.com/bench/http-app,application
-应用端点 /health,200,QPS,8 并发，p50 37 ms,同一台机器：静态 1 万 QPS，接口 200 QPS,https://chinasvip.com/bench/http-app,application
-客户端自身占用,6.1,%,压应用时；说明瓶颈不在压测端,同一台机器：静态 1 万 QPS，接口 200 QPS,https://chinasvip.com/bench/http-app,application
-单请求客户端成本,0.61,ms,同一客户端两种目标的平均值,同一台机器：静态 1 万 QPS，接口 200 QPS,https://chinasvip.com/bench/http-app,application
-负载消失 60 秒后,36,%,1 分钟 loadavg 残留比例，理论值 37%,观测的精度边界：loadavg 慢半拍，/proc/stat 看不见尖刺,https://chinasvip.com/bench/observe,diagnose
-/proc/stat 有效增量,6,次/秒,空闲时；满载时约 37 次/秒,观测的精度边界：loadavg 慢半拍，/proc/stat 看不见尖刺,https://chinasvip.com/bench/observe,diagnose
-计数器粒度,100,Hz,0.16 秒满核记到 16 jiffies,观测的精度边界：loadavg 慢半拍，/proc/stat 看不见尖刺,https://chinasvip.com/bench/observe,diagnose
-steal（满载 30 秒）,0–1,jiffies,这台机器没有明显超卖偷取,观测的精度边界：loadavg 慢半拍，/proc/stat 看不见尖刺,https://chinasvip.com/bench/observe,diagnose
+﻿指标,单位,机器,角色,中位,最小,最大,变异系数%,轮次,测量条件,稳定性
+单核整数循环,M ops/s,12 vCPU 纯 CPU 实验机,通用实验,4.72,4.45,4.8,2.9,5,纯 Python 乘加循环，不分配内存,stable
+单核整数循环,M ops/s,12 vCPU GPU 实验机,GPU 实验,4.7,4.49,4.78,2.6,5,纯 Python 乘加循环，不分配内存,stable
+单核整数循环,M ops/s,4 vCPU 数据库机,数据库节点,6.46,6.26,6.47,1.7,5,纯 Python 乘加循环，不分配内存,stable
+单核整数循环,M ops/s,4 vCPU 压测机,压测负载生成,6.38,5.3,6.44,7.5,5,纯 Python 乘加循环，不分配内存,moderate
+单核整数循环,M ops/s,2 vCPU 云主机,线上生产机,7.19,7.19,7.19,,1,纯 Python 乘加循环，不分配内存,single
+双核合计,M ops/s,12 vCPU 纯 CPU 实验机,通用实验,7.44,5.42,7.46,11.8,5,同一份循环两个进程同时跑,moderate
+双核合计,M ops/s,12 vCPU GPU 实验机,GPU 实验,7.05,5.92,7.53,9.4,5,同一份循环两个进程同时跑,moderate
+双核合计,M ops/s,4 vCPU 数据库机,数据库节点,8.72,7.16,9.08,8.7,5,同一份循环两个进程同时跑,moderate
+双核合计,M ops/s,4 vCPU 压测机,压测负载生成,8.85,8.52,9.42,3.9,5,同一份循环两个进程同时跑,stable
+双核合计,M ops/s,2 vCPU 云主机,线上生产机,13.49,13.49,13.49,,1,同一份循环两个进程同时跑,single
+双核扩展比,×,12 vCPU 纯 CPU 实验机,通用实验,1.58,1.13,1.68,13.6,5,双核合计 ÷ 单核；2.00 是理想线性,moderate
+双核扩展比,×,12 vCPU GPU 实验机,GPU 实验,1.48,1.24,1.63,9.8,5,双核合计 ÷ 单核；2.00 是理想线性,moderate
+双核扩展比,×,4 vCPU 数据库机,数据库节点,1.36,1.11,1.45,9.5,5,双核合计 ÷ 单核；2.00 是理想线性,moderate
+双核扩展比,×,4 vCPU 压测机,压测负载生成,1.46,1.39,1.61,6.3,5,双核合计 ÷ 单核；2.00 是理想线性,moderate
+双核扩展比,×,2 vCPU 云主机,线上生产机,1.87,1.87,1.87,,1,双核合计 ÷ 单核；2.00 是理想线性,single
+进程间往返,µs/次,12 vCPU 纯 CPU 实验机,通用实验,1.61,1.58,1.71,3.1,5,10 万次管道乒乓的每次耗时,stable
+进程间往返,µs/次,12 vCPU GPU 实验机,GPU 实验,1.61,1.35,1.7,8.2,5,10 万次管道乒乓的每次耗时,moderate
+进程间往返,µs/次,4 vCPU 数据库机,数据库节点,1.56,1.49,1.58,2.8,5,10 万次管道乒乓的每次耗时,stable
+进程间往返,µs/次,4 vCPU 压测机,压测负载生成,1.57,1.51,1.59,2.5,5,10 万次管道乒乓的每次耗时,stable
+内存拷贝,GiB/s,12 vCPU 纯 CPU 实验机,通用实验,8.15,7.97,8.31,1.6,5,64 MiB 块拷贝，多轮中位,stable
+内存拷贝,GiB/s,12 vCPU GPU 实验机,GPU 实验,8.73,8.38,10.03,7.7,5,64 MiB 块拷贝，多轮中位,moderate
+内存拷贝,GiB/s,4 vCPU 数据库机,数据库节点,6.53,6.33,7.26,7.0,5,64 MiB 块拷贝，多轮中位,moderate
+内存拷贝,GiB/s,4 vCPU 压测机,压测负载生成,8.36,8.15,9.05,4.3,5,64 MiB 块拷贝，多轮中位,stable
+内存拷贝,GiB/s,2 vCPU 云主机,线上生产机,4.74,4.74,4.74,,1,64 MiB 块拷贝，多轮中位,single
+顺序写吞吐,MiB/s,12 vCPU 纯 CPU 实验机,通用实验,203.0,196.0,240.0,9.0,5,256 MiB 写完后一次 fsync,moderate
+顺序写吞吐,MiB/s,12 vCPU GPU 实验机,GPU 实验,259.0,223.0,274.0,7.9,5,256 MiB 写完后一次 fsync,moderate
+顺序写吞吐,MiB/s,4 vCPU 数据库机,数据库节点,234.0,192.0,241.0,8.6,5,256 MiB 写完后一次 fsync,moderate
+顺序写吞吐,MiB/s,4 vCPU 压测机,压测负载生成,232.0,225.0,238.0,2.0,5,256 MiB 写完后一次 fsync,stable
+顺序写吞吐,MiB/s,2 vCPU 云主机,线上生产机,114.0,114.0,114.0,,1,256 MiB 写完后一次 fsync,single
+fsync 中位,µs,12 vCPU 纯 CPU 实验机,通用实验,1832.0,1659.0,1934.0,6.0,5,200 次单独 fsync 的 p50,moderate
+fsync 中位,µs,12 vCPU GPU 实验机,GPU 实验,1858.0,1643.0,1961.0,6.9,5,200 次单独 fsync 的 p50,moderate
+fsync 中位,µs,4 vCPU 数据库机,数据库节点,2108.0,2051.0,2216.0,3.3,5,200 次单独 fsync 的 p50,stable
+fsync 中位,µs,4 vCPU 压测机,压测负载生成,2182.0,2124.0,2251.0,2.6,5,200 次单独 fsync 的 p50,stable
+fsync 中位,µs,2 vCPU 云主机,线上生产机,1320.0,1320.0,1320.0,,1,200 次单独 fsync 的 p50,single
+fsync 尾部,µs,12 vCPU 纯 CPU 实验机,通用实验,2310.0,2304.0,2476.0,3.3,5,同一次采样的 p99，看的是长尾,stable
+fsync 尾部,µs,12 vCPU GPU 实验机,GPU 实验,2450.0,2106.0,2576.0,8.8,5,同一次采样的 p99，看的是长尾,moderate
+fsync 尾部,µs,4 vCPU 数据库机,数据库节点,2597.0,2461.0,2833.0,5.3,5,同一次采样的 p99，看的是长尾,moderate
+fsync 尾部,µs,4 vCPU 压测机,压测负载生成,2790.0,2663.0,3528.0,12.5,5,同一次采样的 p99，看的是长尾,moderate
+fsync 尾部,µs,2 vCPU 云主机,线上生产机,2220.0,2220.0,2220.0,,1,同一次采样的 p99，看的是长尾,single
+WAL 写入,行/s,12 vCPU 纯 CPU 实验机,通用实验,328884.0,306542.0,333978.0,3.4,5,3 万行，500 行一事务,stable
+WAL 写入,行/s,12 vCPU GPU 实验机,GPU 实验,322969.0,295578.0,331782.0,4.7,5,3 万行，500 行一事务,stable
+WAL 写入,行/s,4 vCPU 数据库机,数据库节点,275312.0,204624.0,294811.0,13.1,5,3 万行，500 行一事务,moderate
+WAL 写入,行/s,4 vCPU 压测机,压测负载生成,282683.0,277481.0,292129.0,2.1,5,3 万行，500 行一事务,stable
+WAL 写入,行/s,2 vCPU 云主机,线上生产机,727755.0,727755.0,727755.0,,1,3 万行，500 行一事务,single
+回滚日志写入,行/s,12 vCPU 纯 CPU 实验机,通用实验,77196.0,76907.0,80795.0,2.3,5,同上负载，DELETE 模式,stable
+回滚日志写入,行/s,12 vCPU GPU 实验机,GPU 实验,71251.0,69840.0,74663.0,2.6,5,同上负载，DELETE 模式,stable
+回滚日志写入,行/s,4 vCPU 数据库机,数据库节点,67014.0,65848.0,73761.0,5.1,5,同上负载，DELETE 模式,moderate
+回滚日志写入,行/s,4 vCPU 压测机,压测负载生成,64878.0,64213.0,67580.0,2.1,5,同上负载，DELETE 模式,stable
+回滚日志写入,行/s,2 vCPU 云主机,线上生产机,121722.0,121722.0,121722.0,,1,同上负载，DELETE 模式,single
+WAL 相对回滚日志,×,12 vCPU 纯 CPU 实验机,通用实验,4.14,3.97,4.29,2.8,5,同一台机器两种日志模式之比,stable
+WAL 相对回滚日志,×,12 vCPU GPU 实验机,GPU 实验,4.36,4.23,4.66,4.1,5,同一台机器两种日志模式之比,stable
+WAL 相对回滚日志,×,4 vCPU 数据库机,数据库节点,4.05,3.05,4.48,13.1,5,同一台机器两种日志模式之比,moderate
+WAL 相对回滚日志,×,4 vCPU 压测机,压测负载生成,4.32,4.19,4.42,2.1,5,同一台机器两种日志模式之比,stable
+WAL 相对回滚日志,×,2 vCPU 云主机,线上生产机,5.98,5.98,5.98,,1,同一台机器两种日志模式之比,single
+点查 p50,µs,12 vCPU 纯 CPU 实验机,通用实验,11.03,10.89,11.63,2.8,5,主键等值查，5000 次采样,stable
+点查 p50,µs,12 vCPU GPU 实验机,GPU 实验,11.63,11.12,17.02,21.3,5,主键等值查，5000 次采样,volatile
+点查 p50,µs,4 vCPU 数据库机,数据库节点,11.78,11.42,13.54,7.1,5,主键等值查，5000 次采样,moderate
+点查 p50,µs,4 vCPU 压测机,压测负载生成,11.91,11.62,12.28,2.5,5,主键等值查，5000 次采样,stable
+点查 p50,µs,2 vCPU 云主机,线上生产机,5.68,5.68,5.68,,1,主键等值查，5000 次采样,single
+点查 p99,µs,12 vCPU 纯 CPU 实验机,通用实验,28.54,27.59,35.08,11.5,5,同一次采样,moderate
+点查 p99,µs,12 vCPU GPU 实验机,GPU 实验,37.03,27.78,40.68,13.1,5,同一次采样,moderate
+点查 p99,µs,4 vCPU 数据库机,数据库节点,26.17,23.67,30.42,10.5,5,同一次采样,moderate
+点查 p99,µs,4 vCPU 压测机,压测负载生成,24.75,23.11,37.96,30.1,5,同一次采样,volatile
+点查 p99,µs,2 vCPU 云主机,线上生产机,12.3,12.3,12.3,,1,同一次采样,single
+全表扫描,ms,12 vCPU 纯 CPU 实验机,通用实验,9.6,9.1,10.0,3.8,5,3 万行 LIKE 匹配,stable
+全表扫描,ms,12 vCPU GPU 实验机,GPU 实验,9.8,9.1,10.0,4.5,5,3 万行 LIKE 匹配,stable
+全表扫描,ms,4 vCPU 数据库机,数据库节点,10.3,9.7,10.5,3.5,5,3 万行 LIKE 匹配,stable
+全表扫描,ms,4 vCPU 压测机,压测负载生成,9.8,9.7,11.2,6.5,5,3 万行 LIKE 匹配,moderate
+全表扫描,ms,2 vCPU 云主机,线上生产机,4.1,4.1,4.1,,1,3 万行 LIKE 匹配,single

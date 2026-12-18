@@ -16,7 +16,7 @@ This repo publishes measurements **together with the conditions that produced th
 
 | File | What it is |
 | --- | --- |
-| `data/bench-table.csv` | 18 measured indicators (single-core compute, scaling ratio, memory bandwidth, fsync, SQLite throughput, …) with unit, measurement condition and source page |
+| `data/bench-table.csv` | 14 indicators × 5 machines in long format: one row per indicator and machine, with median, min, max, coefficient of variation, round count, stability and measurement condition |
 | `data/bench.json` | Same dataset as JSON, machine-readable |
 | `data/triage.json` | Symptom index: 23 symptoms across 9 domains ("P99 spikes but p50 is flat", "CPU 100% but throughput won't grow") with signals, decision branches and the article that measured each one |
 | `data/gpu-ledger.json` | 21 GPUs: memory, bandwidth, FP16 dense TFLOPs, and the largest 4K-context model each can actually serve — official figures and derived figures kept separate |
@@ -33,16 +33,30 @@ machine anyway.
 
 See [experiments/README.md](experiments/README.md) for the directory-to-article map.
 
-## The machine
+## The machines
 
-All numbers in `bench-table.csv` were measured on:
+`bench-table.csv` is a matrix, not a single-host table: the same 14 indicators are measured on
+five machines, so one number can be read across CPU sizes and roles. `matrix.machines` in
+`data/bench.json` is the machine-readable source of truth for every spec below.
 
-- 2 vCPU (Xeon Platinum 8457C, `cpu.max=200000 100000`)
-- 4 GiB RAM, no swap
-- Linux kernel 6.6.95
-- collector bound to core 0, load generator bound to core 1 (no self-contention)
+| `机器` column | Role | Spec |
+| --- | --- | --- |
+| 2 vCPU 云主机 | production web node | 2 vCPU Xeon Gold 6148, 3.8 GiB RAM, Ubuntu 22.04, kernel 5.15.0-60, 60 GiB virtio disk |
+| 4 vCPU 压测机 | load generator | 4 vCPU Xeon E5-2620 v3, 15 GiB RAM, Debian 12, kernel 6.1.0-58 |
+| 4 vCPU 数据库机 | database node | 4 vCPU Xeon E5-2620 v3, 23 GiB RAM, Debian 12, kernel 6.1.0-58 |
+| 12 vCPU 纯 CPU 实验机 | general experiment | 12 vCPU Xeon E5-2620 v3, 125 GiB RAM, Ubuntu 24.04, kernel 6.8.0-136 |
+| 12 vCPU GPU 实验机 | GPU experiment | 12 vCPU Xeon E5-2620 v3, 125 GiB RAM, Tesla P40 24 GB, Ubuntu 24.04, kernel 6.8.0-155 |
 
-The full spec travels with every row in the `测量条件` / `condition` column, so a row is never readable without knowing what it was measured on.
+Four of the five are guests on one host: a single 12-core / 24-thread Xeon E5-2620 v3. The two
+12 vCPU guests together are allocated every thread the host has, which oversubscribes it. That
+is why a single core on a 4 vCPU guest reads 33% higher than on a 12 vCPU guest — same silicon,
+different allocation. Traffic between guests crosses the `vmbr0` bridge, a memory copy inside
+the host rather than a physical NIC, so cross-machine latency here is a lower bound.
+
+Each row keeps its condition in the `测量条件` column, and `稳定性` reports the coefficient of
+variation over 5 rounds: `stable` ≤5%, `moderate` ≤15%, `volatile` above that. Indicators marked
+`volatile` move too much between rounds to be compared across machines — read them as a range,
+not a point.
 
 ## Why conditions matter — one example
 
