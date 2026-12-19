@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use these numbers, cite the dataset and the condition it was measured under."
 title: "Performance Truth Table: measured benchmarks with their conditions"
-abstract: "14 measured indicators (single-core compute, scaling ratio, memory bandwidth, fsync, SQLite throughput) measured on five machines — from a 2 vCPU production host to 12 vCPU experiment guests with and without a Tesla P40 — in long format with median, min, max, coefficient of variation and round count per cell; plus a 23-symptom troubleshooting index and a 21-GPU ledger."
+abstract: "69 readings of 14 measured indicators (single-core compute, scaling ratio, memory bandwidth, fsync, SQLite throughput) measured on five machines — from a 2 vCPU production host to 12 vCPU experiment guests with and without a Tesla P40 — in long format with median, min, max, coefficient of variation and round count per cell; plus a 23-symptom troubleshooting index across 98 articles, a 24-GPU spec ledger with per-field provenance (missing / derived_fields), and three runnable tools (matrix_report, gpu_vram_calc, bench)."
+version: "1.1.3"
 type: dataset
 license: CC-BY-4.0
 doi: 10.5281/zenodo.25080455
@@ -11,7 +12,7 @@ authors:
   - family-names: "Huang"
     given-names: "Wensheng"
     alias: "性能测试社区"
-date-released: "2026-12-10"
+date-released: "2026-12-19"
 keywords:
   - performance
   - benchmark
