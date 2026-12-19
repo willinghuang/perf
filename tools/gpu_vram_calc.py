@@ -45,7 +45,10 @@ def flops_of(card: dict, ledger: dict[str, dict]) -> tuple[float | None, str | N
     并返回来源，免得读者以为两个文件说的是一个口径。"""
     v = card.get("fp16_dense_tflops")
     if v:
-        return float(v), "gpu-specs"
+        # 值有出处，但出处可能是推导：P40 的 0.183 就是 12 TFLOPS × 1/64，
+        # 厂商 datasheet 里没有这一行，算的时候要说一声。
+        derived = "fp16_dense_tflops" in (card.get("derived_fields") or [])
+        return float(v), "gpu-specs·推导值" if derived else "gpu-specs"
     other = ledger.get(card["model"]) or {}
     v = other.get("fp16_dense_tflops") or other.get("fp16_tflops")
     return (float(v), "gpu-ledger") if v else (None, None)

@@ -539,12 +539,17 @@
       "partition": "无 MIG",
       "ecc": "支持",
       "software_stack": "CUDA 11.8/12.x(注：CUDA 13 已移除 Pascal)",
-      "source": "https://www.nvidia.com/content/pdf/tesla/184427-Tesla-P40-Datasheet.pdf",
+      "source": "https://www.nvidia.cn/content/dam/en-zz/zh_cn/Solutions/deep-learning/deep-learning-solutions/inference-platform/hpc/222754_Tesla_P40_Datasheet_NV_Update_A4_WEB.pdf",
       "source_type": "official",
       "fetched": "2026-12-07",
-      "missing": [],
+      "missing": [
+        "FP16 稠密算力(官方未列，按官方字段推导)"
+      ],
       "note": "实测机待用户提供。CUDA 13 已不支持 sm_61，装环境须锁 11.8/12.x；被动散热需服务器风道。",
-      "site_note": "FP16 被削减到 FP32 的 1/64，只有 0.183 TFLOPS，跑 FP16 推理基本不可用；厂商 datasheet 页 2026-12-19 复核已 404（NVIDIA 已下线 P40 资料页），数值沿用原表记录"
+      "site_note": "datasheet 规格表只有 FP32 12 TFLOPS、INT8 47 TOPS、24GB、346 GB/s、250W，没有 FP16 行；0.183 TFLOPS 按 GP102 的 1/64 比率由官方 FP32 推导，跑 FP16 推理基本不可用。原英文 datasheet 链接 2026-12-19 复核已失效，来源改指仍在线的中文版",
+      "derived_fields": [
+        "fp16_dense_tflops"
+      ]
     },
     {
       "vendor": "华为昇腾",

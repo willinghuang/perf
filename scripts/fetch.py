@@ -86,6 +86,8 @@ def merge_gpu_specs(body: bytes) -> bytes:
             lc["site_note"] = rc["note"]   # 站点的来源说明单独存，不覆盖本地口径
         if "missing" in rc:
             lc["missing"] = rc["missing"]
+        if "derived_fields" in rc:
+            lc["derived_fields"] = rc["derived_fields"]
 
     # 模型也按同样规则合并：站点给层数/KV 头/来源，本地的 hidden 等字段留着
     if "models" in remote:
