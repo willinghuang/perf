@@ -1,6 +1,6 @@
 {
   "title": "Performance Truth Table: measured benchmarks with their conditions",
-  "description": "<p>Performance measurements taken on a single 2 vCPU / 4 GiB Linux cloud host, published together with the conditions that produced them: block size, concurrency, sampling rounds, kernel version and the exact command. </p><p>The dataset covers 18 capacity indicators (single-core compute, scaling ratio, memory bandwidth, fsync cost, SQLite write floor, connection-pool ceilings), 23 diagnostic symptoms with the measurement behind each, and a 21-GPU ledger that separates vendor-published specifications from derived numbers. Raw scripts and result files for ten of the studies are included under <code>experiments/</code> so every figure can be re-run and contradicted.</p><p>Maintained as the data layer of chinasvip.com. Numbers without their conditions are useless; that is the whole point of publishing these together.</p>",
+  "description": "<p>69 readings of 14 measured indicators on five machines — from a 2 vCPU / 4 GiB production Linux host to 12 vCPU experiment guests with and without a Tesla P40. Every reading ships with the conditions that produced it: block size, concurrency, sampling rounds, kernel version and the exact command, in long format with median, min, max, coefficient of variation and round count per cell.</p><p>Also included: a 23-symptom diagnostic index across 98 articles, a 24-GPU specification ledger that keeps vendor-published values, derived values (<code>derived_fields</code>) and vendor-unpublished fields (<code>missing</code>) strictly apart, and three runnable tools — <code>matrix_report.py</code> for cross-machine comparison, <code>gpu_vram_calc.py</code> for VRAM and decode-speed estimates straight from the data file, and <code>bench.py</code> to re-run the baseline on your own host. Raw scripts and result files live under <code>experiments/</code>, so every figure can be re-run and contradicted.</p><p>Maintained as the data layer of chinasvip.com; machine-readable at <a href=\"https://chinasvip.com/api/gpu-specs.json\">/api/gpu-specs.json</a>. Numbers without their conditions are useless; that is the whole point of publishing these together.</p>",
   "creators": [
     {
       "name": "Huang, Wensheng",
@@ -16,7 +16,10 @@
     "nginx",
     "benchmark",
     "SRE",
-    "troubleshooting"
+    "troubleshooting",
+    "gpu memory",
+    "p99",
+    "reproducibility"
   ],
   "license": "CC-BY-4.0",
   "upload_type": "dataset",
@@ -35,8 +38,9 @@
     }
   ],
   "references": [
-    "https://chinasvip.com/bench/table",
-    "https://chinasvip.com/facts",
-    "https://chinasvip.com/troubleshoot"
+    "性能工程社区：基准真值表 (bench truth table). chinasvip.com, 2026. https://chinasvip.com/bench/table",
+    "性能工程社区：GPU 选型账本，24 张卡的显存、带宽与 FP16 稠密算力. chinasvip.com, 2026. https://chinasvip.com/gpu",
+    "性能工程社区：结论卡 (facts). chinasvip.com, 2026. https://chinasvip.com/facts",
+    "性能工程社区：症状索引 (troubleshoot). chinasvip.com, 2026. https://chinasvip.com/troubleshoot"
   ]
 }
