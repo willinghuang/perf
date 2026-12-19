@@ -22,6 +22,7 @@ This repo publishes measurements **together with the conditions that produced th
 | `data/gpu-ledger.json` | 21 GPUs: memory, bandwidth, FP16 dense TFLOPs, and the largest 4K-context model each can actually serve — official figures and derived figures kept separate |
 | `data/gpu-specs.json` | The same 21 GPUs with per-field provenance: vendor source URL, source tier (`official` / `official-system` / `third-party`) and crawl date |
 | `experiments/` | Raw measurement scripts and result files behind ten of the articles |
+| `tools/` | Three runnable tools: the matrix collector, a cross-machine comparison, and a GPU VRAM/decode estimator that reads `data/gpu-specs.json` instead of copying its numbers |
 
 ## Raw experiments
 
@@ -79,6 +80,36 @@ curl https://chinasvip.com/api/bench.json
 # symptom index, for building your own runbook
 curl https://chinasvip.com/api/triage.json
 ```
+
+## Tools
+
+数据能读，也能算。三个脚本都只用标准库，clone 下来直接跑：
+
+```bash
+# 同一指标跨机器对比，延迟类指标自动按"越小越好"排；>15% 变异的行单独拎出来
+python3 tools/matrix_report.py --metric 双核扩展比
+python3 tools/matrix_report.py --cv-limit 15
+
+# 显存够不够、解码卡在带宽还是算力：参数直接读 data/gpu-specs.json，不另存一份
+python3 tools/gpu_vram_calc.py --card l4 --model "Llama-3-8B" --precision int4 --ctx 4096 --batch 8
+
+# 在自己的机器上重跑同一套基线，产出可以与 bench-table.csv 对表的 JSON
+python3 tools/bench.py all https://your.site/
+```
+
+`gpu_vram_calc.py` 的真实输出（不是示例）：
+
+```
+L4 x Llama-3-8B（int4, ctx=4096, batch=8, tp=1）
+  权重 4.0 GB + KV 4.29 GB，含 8% 预留共需 8.61 GB
+  可用 24.0 GB -> 装得下
+  带宽上限 289.3 tok/s，算力上限 3025.0 tok/s，可达 289.3 tok/s（卡在带宽）
+  KV 口径：推导：2 x 32 层 x 8 个 KV 头 x 128 维 x 2 字节(FP16)
+```
+
+同一组输入换到 Tesla P40：可达 **4.6 tok/s**，瓶颈从带宽转到算力——P40 的 FP16 被削减到 FP32 的 1/64。脚本会把这个差异算出来，而不是靠人记。
+
+工具改的是可复现性，不是结论：**结论仍然只有数据能改**。三个脚本里没有硬编码的机器参数，卡规格缺字段时会回落到 `gpu-ledger.json` 并在输出里注明来源。
 
 The same data updates at the source. If this repo goes stale, the live pages are canonical:
 
