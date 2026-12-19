@@ -20,7 +20,7 @@ This repo publishes measurements **together with the conditions that produced th
 | `data/bench.json` | Same dataset as JSON, machine-readable |
 | `data/triage.json` | Symptom index: 23 symptoms across 9 domains ("P99 spikes but p50 is flat", "CPU 100% but throughput won't grow") with signals, decision branches and the article that measured each one |
 | `data/gpu-ledger.json` | 21 GPUs: memory, bandwidth, FP16 dense TFLOPs, and the largest 4K-context model each can actually serve — official figures and derived figures kept separate |
-| `data/gpu-specs.json` | The same 21 GPUs with per-field provenance: vendor source URL, source tier (`official` / `official-system` / `third-party`) and crawl date |
+| `data/gpu-specs.json` | 24 GPUs with per-field provenance: vendor source URL, source tier (`official` / `official-system` / `third-party`), `missing` for fields the vendor never published, and `site_note` where a vendor page has gone offline. Merged from `https://chinasvip.com/api/gpu-specs.json` by `scripts/fetch.py`, so hand-kept fields (`arch`, `process`, `ecc`…) survive the refresh |
 | `experiments/` | Raw measurement scripts and result files behind ten of the articles |
 | `tools/` | Three runnable tools: the matrix collector, a cross-machine comparison, and a GPU VRAM/decode estimator that reads `data/gpu-specs.json` instead of copying its numbers |
 
@@ -103,8 +103,8 @@ python3 tools/bench.py all https://your.site/
 L4 x Llama-3-8B（int4, ctx=4096, batch=8, tp=1）
   权重 4.0 GB + KV 4.29 GB，含 8% 预留共需 8.61 GB
   可用 24.0 GB -> 装得下
-  带宽上限 289.3 tok/s，算力上限 3025.0 tok/s，可达 289.3 tok/s（卡在带宽）
-  KV 口径：推导：2 x 32 层 x 8 个 KV 头 x 128 维 x 2 字节(FP16)
+  带宽上限 289.3 tok/s，算力上限 3025.0 tok/s（FP16 算力取自 gpu-specs），可达 289.3 tok/s（卡在带宽）
+  KV 口径：数据文件给定
 ```
 
 同一组输入换到 Tesla P40：可达 **4.6 tok/s**，瓶颈从带宽转到算力——P40 的 FP16 被削减到 FP32 的 1/64。脚本会把这个差异算出来，而不是靠人记。
