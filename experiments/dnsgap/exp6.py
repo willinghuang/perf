@@ -1,5 +1,5 @@
-import socket,ssl,time,json
-HOST="chinasvip.com"; PORT=443; ip="111.228.40.238"
+import os,socket,ssl,time,json
+HOST="chinasvip.com"; PORT=443; ip=os.environ.get("TARGET_IP") or socket.gethostbyname(HOST)
 def hs(ver,n=9):
     ctx=ssl.create_default_context()
     if ver=="1.2":

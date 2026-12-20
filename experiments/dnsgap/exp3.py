@@ -1,5 +1,5 @@
-import socket,time,json,ssl,statistics
-HOST="chinasvip.com"; PORT=443; ip="111.228.40.238"
+import os,socket,time,json,ssl,statistics
+HOST="chinasvip.com"; PORT=443; ip=os.environ.get("TARGET_IP") or socket.gethostbyname(HOST)
 out={}
 # 缓存命中单价：100 万次字典命中
 cache={HOST:(ip,PORT)}

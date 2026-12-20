@@ -1,5 +1,5 @@
-import socket,time,json,ssl,statistics
-HOST="chinasvip.com"; PORT=443; ip="111.228.40.238"
+import os,socket,time,json,ssl,statistics
+HOST="chinasvip.com"; PORT=443; ip=os.environ.get("TARGET_IP") or socket.gethostbyname(HOST)
 ctx=ssl.create_default_context()
 def req(s,path="/"):
     s.sendall(b"GET %s HTTP/1.1\r\nHost: %s\r\nConnection: keep-alive\r\n\r\n"%(path.encode(),HOST.encode()))
